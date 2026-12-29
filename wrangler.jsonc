@@ -1,7 +1,8 @@
 {
-  "name": "fubbike",
-  "compatibility_date": "2026-12-29",
-  "assets": {
-    "./frontend": "."
-  }
-}
+     "name": "fubbike",
+     "compatibility_date": "2026-12-29",
+     "assets": {
+       "directory": "./frontend/out",
+       "not_found_handling": "404-page"
+     }
+   }
