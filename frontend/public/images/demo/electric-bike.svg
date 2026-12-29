@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" rx="16" fill="#111827"/>
+  <circle cx="145" cy="245" r="48" stroke="#CBD5E1" stroke-width="12"/>
+  <circle cx="335" cy="245" r="48" stroke="#CBD5E1" stroke-width="12"/>
+  <path d="M145 245L195 160H295L335 245" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 160L215 112H255" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>
+  <path d="M242 182L230 212H250L238 242" stroke="#FACC15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="42" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">VOLTCUB · E-BALANCE</text>
+</svg>

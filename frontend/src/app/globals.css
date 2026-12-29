@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/**
+ * ApexTrail Design System Tokens — Classic, Clean Light Retail Palette
+ *
+ * Color & Radius Strategy:
+ * - Pure white (`#ffffff`) primary canvas with crisp neutral grays (`#f7f7f7`, `#e5e5e5`).
+ * - Deep charcoal typography (`#111111` / `#404040`) for clear, trustworthy readability.
+ * - Sharp architectural corner radii (`2px`–`4px`) matching classic powersports retail stores.
+ * - Signature Motorsport Orange (`#ea580c`) strictly for primary CTAs and key accents.
+ */
+:root {
+  /* Brand & Accent */
+  --color-brand-primary: #ea580c;
+  --color-brand-primary-hover: #c2410c;
+  --color-brand-primary-soft: #fff7ed;
+  --color-brand-dark: #18181b;
+  --color-brand-dark-elevated: #27272a;
+
+  /* Surfaces & Borders */
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f7f7;
+  --color-border: #e5e5e5;
+  --color-border-strong: #d4d4d4;
+
+  /* Ink / Typography */
+  --color-foreground: #111111;
+  --color-ink-secondary: #404040;
+  --color-ink-muted: #666666;
+
+  /* Semantic Status */
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-info: #0369a1;
+  --color-info-bg: #f0f9ff;
+
+  /* Crisp Classic Radii */
+  --container-max-width: 80rem;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-primary-hover: var(--color-brand-primary-hover);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-border: var(--color-border);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+/* Consistent accessible focus outline across interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * Cross-Origin Resource Sharing (CORS) configuration.
+ * `supports_credentials` is enabled so the decoupled Next.js frontend
+ * can exchange Sanctum HTTP-only session and CSRF cookies securely.
+ */
+return [
+    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+
+    'allowed_methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+
+    'allowed_origins' => array_filter(array_map(
+        'trim',
+        explode(',', (string) env('CORS_ALLOWED_ORIGINS', env('FRONTEND_URL', 'http://localhost:3000,http://127.0.0.1:3000')))
+    )),
+
+    'allowed_origins_patterns' => [],
+
+    'allowed_headers' => [
+        'Accept',
+        'Authorization',
+        'Content-Type',
+        'Origin',
+        'X-Cart-Token',
+        'X-Requested-With',
+        'X-XSRF-TOKEN',
+        'X-Request-Id',
+    ],
+
+    'exposed_headers' => [
+        'X-Request-Id',
+        'X-RateLimit-Limit',
+        'X-RateLimit-Remaining',
+    ],
+
+    'max_age' => 3600,
+
+    'supports_credentials' => true,
+];

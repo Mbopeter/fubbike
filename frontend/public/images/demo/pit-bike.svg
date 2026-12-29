@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" rx="16" fill="#0F172A"/>
+  <circle cx="135" cy="245" r="56" stroke="#CBD5E1" stroke-width="14"/>
+  <circle cx="135" cy="245" r="24" stroke="#EA580C" stroke-width="6"/>
+  <circle cx="345" cy="245" r="52" stroke="#CBD5E1" stroke-width="14"/>
+  <circle cx="345" cy="245" r="20" stroke="#EA580C" stroke-width="6"/>
+  <path d="M135 245L190 150L275 145L345 245" stroke="#94A3B8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M155 155L205 112L280 120L325 145" stroke="#EA580C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168 110H224" stroke="#F8FAFC" stroke-width="10" stroke-linecap="round"/>
+  <rect x="206" y="168" width="66" height="44" rx="8" fill="#334155" stroke="#64748B" stroke-width="4"/>
+  <text x="24" y="42" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">APEXTRAIL · PIT BIKE</text>
+</svg>

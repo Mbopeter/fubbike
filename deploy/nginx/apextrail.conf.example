@@ -1,0 +1,76 @@
+# Production Nginx Reverse Proxy & HTTPS Termination for ApexTrail
+# Redirect all plain HTTP traffic permanently to HTTPS
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.apextrail.example apextrail.example;
+    return 301 https://www.apextrail.example$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.apextrail.example;
+
+    # TLS 1.2 / 1.3 certificates managed via Certbot / Let's Encrypt
+    ssl_certificate /etc/letsencrypt/live/www.apextrail.example/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/www.apextrail.example/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:10m;
+
+    # Hardened HTTP security headers
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+    client_max_body_size 10M;
+
+    # Route Laravel REST API & Sanctum endpoints to PHP-FPM
+    location ~ ^/(api|sanctum)/ {
+        root /var/www/funbikes-rebuild/backend/public;
+        try_files $uri /index.php?$query_string;
+
+        location ~ \.php$ {
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /var/www/funbikes-rebuild/backend/public/index.php;
+            fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+            fastcgi_hide_header X-Powered-By;
+        }
+    }
+
+    # Serve uploaded product media directly without PHP execution
+    location ^~ /storage/ {
+        alias /var/www/funbikes-rebuild/backend/storage/app/public/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        location ~ \.php$ {
+            return 403;
+        }
+    }
+
+    # Block dotfiles (.env, .git, etc.)
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+
+    # Cache immutable Next.js static bundles aggressively
+    location ^~ /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Proxy storefront SSR & App Router routes to Next.js production server
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

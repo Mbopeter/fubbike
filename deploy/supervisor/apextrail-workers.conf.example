@@ -1,0 +1,20 @@
+[program:apextrail-frontend]
+directory=/var/www/funbikes-rebuild/frontend
+command=/usr/bin/npm run start -- -p 3000
+user=www-data
+autostart=true
+autorestart=true
+redirect_stderr=true
+stdout_logfile=/var/log/supervisor/apextrail-frontend.log
+environment=NODE_ENV="production",PORT="3000"
+
+[program:apextrail-queue]
+directory=/var/www/funbikes-rebuild/backend
+command=/usr/bin/php artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+process_name=%(program_name)s_%(process_num)02d
+numprocs=2
+user=www-data
+autostart=true
+autorestart=true
+redirect_stderr=true
+stdout_logfile=/var/log/supervisor/apextrail-queue.log

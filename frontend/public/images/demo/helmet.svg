@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" rx="16" fill="#0F172A"/>
+  <path d="M150 225C150 148 205 100 262 100C318 100 355 142 355 204C355 224 340 245 316 250L220 262L150 225Z" fill="#EA580C"/>
+  <path d="M245 135L332 145C342 162 342 188 330 202L235 196L245 135Z" fill="#0F172A"/>
+  <path d="M142 135L210 110" stroke="#F8FAFC" stroke-width="10" stroke-linecap="round"/>
+  <text x="24" y="42" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">APEXTRAIL · MX HELMET</text>
+</svg>
