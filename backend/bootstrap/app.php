@@ -19,6 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust Render / reverse-proxy TLS and forwarded-IP headers cleanly.
+        $middleware->trustProxies(at: '*');
+
         // Enable Sanctum stateful SPA cookie authentication for first-party frontend origins.
         $middleware->statefulApi();
 

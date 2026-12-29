@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
 
-const backendOrigin = process.env.BACKEND_INTERNAL_URL ?? "http://127.0.0.1:8000";
+function normalizeBackendOrigin(raw?: string): string {
+  const value = (raw ?? "").trim().replace(/\/$/, "");
+  if (!value) {
+    return "http://127.0.0.1:8000";
+  }
+  if (value.startsWith("http://") || value.startsWith("https://")) {
+    return value;
+  }
+  // Support Render private `hostport` (`apextrail-api:10000`) cleanly.
+  if (value.includes(":") || !value.includes(".")) {
+    return `http://${value}`;
+  }
+  return `https://${value}`;
+}
+
+const backendOrigin = normalizeBackendOrigin(process.env.BACKEND_INTERNAL_URL);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -29,6 +44,11 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "localhost",
         port: "8000",
+        pathname: "/storage/**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.onrender.com",
         pathname: "/storage/**",
       },
     ],

@@ -7,9 +7,36 @@
  * - Credentials (`include`) are enabled for Sanctum HTTP-only session cookies.
  */
 
+export function resolvePublicAppUrl(): string {
+  const raw = (
+    process.env.NEXT_PUBLIC_APP_URL ??
+    process.env.RENDER_EXTERNAL_URL ??
+    "http://localhost:3000"
+  )
+    .trim()
+    .replace(/\/$/, "");
+
+  if (!raw) {
+    return "http://localhost:3000";
+  }
+
+  const withScheme =
+    raw.startsWith("http://") || raw.startsWith("https://")
+      ? raw
+      : raw.includes("localhost") || raw.startsWith("127.0.0.1")
+        ? `http://${raw}`
+        : `https://${raw}`;
+
+  try {
+    return new URL(withScheme).toString().replace(/\/$/, "");
+  } catch {
+    return "http://localhost:3000";
+  }
+}
+
 export const API_CONFIG = {
   baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1",
-  appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  appUrl: resolvePublicAppUrl(),
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME ?? "ApexTrail",
 } as const;
 

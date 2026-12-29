@@ -110,12 +110,12 @@ class ProductService
         }
 
         if (! empty($filters['q'])) {
-            $term = '%'.$filters['q'].'%';
+            $term = '%'.mb_strtolower(trim((string) $filters['q'])).'%';
             $query->where(static function ($subQuery) use ($term): void {
-                $subQuery->where('products.name', 'like', $term)
-                    ->orWhere('products.sku', 'like', $term)
-                    ->orWhere('products.short_description', 'like', $term)
-                    ->orWhereHas('variants', static fn ($vQuery) => $vQuery->where('sku', 'like', $term));
+                $subQuery->whereRaw('LOWER(products.name) LIKE ?', [$term])
+                    ->orWhereRaw('LOWER(products.sku) LIKE ?', [$term])
+                    ->orWhereRaw('LOWER(COALESCE(products.short_description, \'\')) LIKE ?', [$term])
+                    ->orWhereHas('variants', static fn ($vQuery) => $vQuery->whereRaw('LOWER(sku) LIKE ?', [$term]));
             });
         }
 
@@ -140,7 +140,7 @@ class ProductService
             'best_selling' => $query->orderByDesc('products.is_best_seller')->orderByDesc('products.id'),
             'price_asc', 'price_desc' => $query
                 ->orderByRaw(
-                    '(SELECT MIN(CAST(COALESCE(p.sale_price, p.regular_price) AS DECIMAL(12,2))) FROM prices p WHERE p.product_id = products.id AND p.is_active = 1) '
+                    '(SELECT MIN(CAST(COALESCE(p.sale_price, p.regular_price) AS DECIMAL(12,2))) FROM prices p WHERE p.product_id = products.id AND p.is_active = true) '
                     .($sort === 'price_asc' ? 'ASC' : 'DESC')
                 )
                 ->orderBy('products.id', 'asc'),

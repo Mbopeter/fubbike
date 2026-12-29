@@ -57,7 +57,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Point password-reset emails to the decoupled Next.js frontend route.
         ResetPassword::createUrlUsing(static function (object $notifiable, string $token): string {
-            $frontendUrl = rtrim((string) config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:3000')), '/');
+            $rawFrontend = rtrim((string) config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:3000')), '/');
+            if ($rawFrontend !== '' && ! str_starts_with($rawFrontend, 'http://') && ! str_starts_with($rawFrontend, 'https://')) {
+                $rawFrontend = 'https://'.$rawFrontend;
+            }
+            $frontendUrl = $rawFrontend !== '' ? $rawFrontend : 'http://localhost:3000';
 
             return $frontendUrl.'/reset-password?token='.urlencode($token).'&email='.urlencode($notifiable->getEmailForPasswordReset());
         });

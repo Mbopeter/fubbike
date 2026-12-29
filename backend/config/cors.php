@@ -10,10 +10,20 @@ return [
 
     'allowed_methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 
-    'allowed_origins' => array_filter(array_map(
-        'trim',
+    'allowed_origins' => array_values(array_unique(array_filter(array_map(
+        static function (string $origin): string {
+            $trimmed = rtrim(trim($origin), '/');
+            if ($trimmed === '') {
+                return '';
+            }
+            if (str_starts_with($trimmed, 'http://') || str_starts_with($trimmed, 'https://')) {
+                return $trimmed;
+            }
+
+            return 'https://'.$trimmed;
+        },
         explode(',', (string) env('CORS_ALLOWED_ORIGINS', env('FRONTEND_URL', 'http://localhost:3000,http://127.0.0.1:3000')))
-    )),
+    )))),
 
     'allowed_origins_patterns' => [],
 

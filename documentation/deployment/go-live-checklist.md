@@ -1,6 +1,18 @@
 # ApexTrail Production Go-Live Checklist
 
-This checklist outlines every environment, database, payment, catalog, and security step required when promoting `funbikes-rebuild/` from local development to a live production server.
+This checklist outlines every environment, database, payment, catalog, and security step required when promoting `funbikes-rebuild/` from local development to a live production server (including 1-click deployment via **Render Blueprint**).
+
+---
+
+## 0. Fast Deploy on Render (Blueprint `render.yaml`)
+
+1. Push the repository to GitHub (`git push -u origin main`).
+2. In the Render Dashboard, click **New → Blueprint** and select your GitHub repository.
+3. Render automatically reads `render.yaml` at the repo root and provisions:
+   - **`apextrail-db`** (Managed PostgreSQL)
+   - **`apextrail-api`** (Dockerized Laravel 12 API on PHP 8.4 + Apache + OPcache)
+   - **`apextrail-web`** (Next.js 16 Storefront & Admin UI)
+4. Fill in the optional prompted environment variables (`ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`, and Stripe keys when ready to accept live payments) and click **Apply**.
 
 ---
 

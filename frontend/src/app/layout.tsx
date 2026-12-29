@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { resolvePublicAppUrl } from "@/lib/api";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(resolvePublicAppUrl()),
   title: {
     default: "ApexTrail | Off-Road Bikes, Quads, Electric Rides & Genuine Spare Parts",
     template: "%s | ApexTrail",
