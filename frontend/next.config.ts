@@ -1,23 +1,9 @@
 import type { NextConfig } from "next";
 
-const backendOrigin = process.env.BACKEND_INTERNAL_URL ?? "http://127.0.0.1:8000";
-
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  async rewrites() {
-    return [
-      {
-        source: "/api/v1/:path*",
-        destination: `${backendOrigin}/api/v1/:path*`,
-      },
-      {
-        source: "/sanctum/:path*",
-        destination: `${backendOrigin}/sanctum/:path*`,
-      },
-    ];
-  },
+  output: "export",
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "http",
