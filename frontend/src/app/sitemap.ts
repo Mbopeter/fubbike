@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { API_CONFIG } from "@/lib/api";
+export const dynamic = "force-static";
 
 /**
  * Generates `/sitemap.xml` covering core public storefront departments,
