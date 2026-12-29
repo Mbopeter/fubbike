@@ -8,9 +8,13 @@ function normalizeBackendOrigin(raw?: string): string {
   if (value.startsWith("http://") || value.startsWith("https://")) {
     return value;
   }
-  // Support Render private `hostport` (`apextrail-api:10000`) cleanly.
-  if (value.includes(":") || !value.includes(".")) {
+  // Handle Render private `hostport` (`apextrail-api:10000`).
+  if (value.includes(":")) {
     return `http://${value}`;
+  }
+  // Render `fromService.property: host` returns bare service slug (`apextrail-api`).
+  if (!value.includes(".") && value !== "localhost") {
+    return `https://${value}.onrender.com`;
   }
   return `https://${value}`;
 }

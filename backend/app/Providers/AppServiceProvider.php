@@ -59,7 +59,9 @@ class AppServiceProvider extends ServiceProvider
         ResetPassword::createUrlUsing(static function (object $notifiable, string $token): string {
             $rawFrontend = rtrim((string) config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:3000')), '/');
             if ($rawFrontend !== '' && ! str_starts_with($rawFrontend, 'http://') && ! str_starts_with($rawFrontend, 'https://')) {
-                $rawFrontend = 'https://'.$rawFrontend;
+                $rawFrontend = (! str_contains($rawFrontend, '.') && ! str_starts_with($rawFrontend, 'localhost'))
+                    ? 'https://'.$rawFrontend.'.onrender.com'
+                    : 'https://'.$rawFrontend;
             }
             $frontendUrl = $rawFrontend !== '' ? $rawFrontend : 'http://localhost:3000';
 

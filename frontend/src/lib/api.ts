@@ -8,24 +8,26 @@
  */
 
 export function resolvePublicAppUrl(): string {
-  const raw = (
-    process.env.NEXT_PUBLIC_APP_URL ??
+  const candidate =
     process.env.RENDER_EXTERNAL_URL ??
-    "http://localhost:3000"
-  )
-    .trim()
-    .replace(/\/$/, "");
+    process.env.NEXT_PUBLIC_APP_URL ??
+    "http://localhost:3000";
 
+  const raw = candidate.trim().replace(/\/$/, "");
   if (!raw) {
     return "http://localhost:3000";
   }
 
-  const withScheme =
-    raw.startsWith("http://") || raw.startsWith("https://")
-      ? raw
-      : raw.includes("localhost") || raw.startsWith("127.0.0.1")
-        ? `http://${raw}`
-        : `https://${raw}`;
+  let withScheme: string;
+  if (raw.startsWith("http://") || raw.startsWith("https://")) {
+    withScheme = raw;
+  } else if (raw.includes("localhost") || raw.startsWith("127.0.0.1")) {
+    withScheme = `http://${raw}`;
+  } else if (!raw.includes(".")) {
+    withScheme = `https://${raw}.onrender.com`;
+  } else {
+    withScheme = `https://${raw}`;
+  }
 
   try {
     return new URL(withScheme).toString().replace(/\/$/, "");

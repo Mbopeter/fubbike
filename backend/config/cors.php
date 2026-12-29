@@ -19,6 +19,10 @@ return [
             if (str_starts_with($trimmed, 'http://') || str_starts_with($trimmed, 'https://')) {
                 return $trimmed;
             }
+            // Render `fromService.property: host` returns bare service slug (`apextrail-web`).
+            if (! str_contains($trimmed, '.') && ! str_starts_with($trimmed, 'localhost')) {
+                return 'https://'.$trimmed.'.onrender.com';
+            }
 
             return 'https://'.$trimmed;
         },

@@ -19,7 +19,14 @@ return [
     */
 
     'stateful' => array_values(array_unique(array_filter(array_map(
-        static fn (string $domain): string => rtrim((string) preg_replace('#^https?://#i', '', trim($domain)), '/'),
+        static function (string $domain): string {
+            $clean = rtrim((string) preg_replace('#^https?://#i', '', trim($domain)), '/');
+            if ($clean !== '' && ! str_contains($clean, '.') && ! str_starts_with($clean, 'localhost') && $clean !== '::1') {
+                return $clean.'.onrender.com';
+            }
+
+            return $clean;
+        },
         explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
             '%s%s%s',
             'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
