@@ -132,5 +132,22 @@ class RbacSeeder extends Seeder
             ]
         );
         $customerUser->roles()->sync([$customerRole->id]);
+
+        // Optional environment-supplied local owner/admin account (kept strictly in gitignored .env)
+        $seedEmail = env('ADMIN_SEED_EMAIL');
+        $seedPassword = env('ADMIN_SEED_PASSWORD');
+
+        if (is_string($seedEmail) && $seedEmail !== '' && is_string($seedPassword) && strlen($seedPassword) >= 8) {
+            $ownerAdmin = User::query()->updateOrCreate(
+                ['email' => strtolower(trim($seedEmail))],
+                [
+                    'name' => 'ApexTrail Administrator',
+                    'password' => Hash::make($seedPassword),
+                    'email_verified_at' => now(),
+                    'is_active' => true,
+                ]
+            );
+            $ownerAdmin->roles()->sync([$superAdmin->id]);
+        }
     }
 }

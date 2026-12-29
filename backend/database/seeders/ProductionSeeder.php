@@ -175,7 +175,7 @@ class ProductionSeeder extends Seeder
         $adminEmail = env('ADMIN_SEED_EMAIL');
         $adminPassword = env('ADMIN_SEED_PASSWORD');
 
-        if (is_string($adminEmail) && $adminEmail !== '' && is_string($adminPassword) && strlen($adminPassword) >= 12) {
+        if (is_string($adminEmail) && $adminEmail !== '' && is_string($adminPassword) && strlen($adminPassword) >= 8) {
             $admin = User::query()->updateOrCreate(
                 ['email' => strtolower(trim($adminEmail))],
                 [
