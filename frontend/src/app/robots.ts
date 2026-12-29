@@ -1,6 +1,6 @@
-export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { API_CONFIG } from "@/lib/api";
+export const dynamic = "force-static";
 
 /**
  * Generates `/robots.txt` for search engines, indexing public storefront routes
